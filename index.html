@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار البرمجة التفاعلي | كيريو</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<header><div class="logo">JS</div><div><small>QUREO • JAVASCRIPT</small><h1>اختبر مستواك في البرمجة</h1></div><span class="tag">أولى ثانوي</span></header>
+<section id="welcome" class="panel center">
+<div class="hero">⌨️</div><small>أهلاً بيك في الاختبار التفاعلي</small><h2>جاهز تختبر معلوماتك؟</h2>
+<p>اكتب اسمك الأول، وبعدها اختار المستوى اللي تحب تبدأ بيه. كل مستوى مستقل ونتيجته بتظهر في النهاية.</p>
+<form id="nameForm"><label for="studentName">اسم الطالب</label><input id="studentName" maxlength="40" placeholder="اكتب اسمك هنا" required><button class="primary">ابدأ الاختبار ←</button></form>
+<div class="features"><span>✓ تصحيح فوري</span><span>✓ قسمين وكل قسم 3 مستويات</span><span>✓ نتيجة وتقييم</span></div>
+</section>
+<section id="levels" class="panel hidden"><div class="welcome"><div><small>أهلاً بيك</small><h2 id="hello"></h2></div><b class="avatar">🎓</b></div><p>اختار مستوى واحد. تقدر تتنقل بين الأسئلة براحتك، ولما تخلص اضغط «إنهاء الاختبار» وهتشوف نتيجتك.</p>
+<h3 class="group-title">📚 اختبارات على الدروس</h3>
+<div class="levels">
+<button class="level easy" data-level="lessons_easy"><i>🌱</i><b>المستوى السهل</b><small>15 سؤال • الإخراج والمتغيرات والشرط if</small><strong>ابدأ المستوى ←</strong></button>
+<button class="level medium" data-level="lessons_medium"><i>⚡</i><b>المستوى المتوسط</b><small>15 سؤال • else if والمعاملات المنطقية</small><strong>ابدأ المستوى ←</strong></button>
+<button class="level hard" data-level="lessons_hard"><i>🏆</i><b>المستوى المتقدم</b><small>23 سؤال • الدوال والمصفوفات و for loop</small><strong>ابدأ المستوى ←</strong></button>
+</div>
+<h3 class="group-title">🧩 اختبارات مجمعة</h3>
+<div class="levels">
+<button class="level easy" data-level="mixed_easy"><i>🌱</i><b>المستوى السهل</b><small>15 سؤال • مفاهيم أساسية</small><strong>ابدأ المستوى ←</strong></button>
+<button class="level medium" data-level="mixed_medium"><i>⚡</i><b>المستوى المتوسط</b><small>20 سؤال • تتبع الأكواد والحلقات والدوال</small><strong>ابدأ المستوى ←</strong></button>
+<button class="level hard" data-level="mixed_hard"><i>🏆</i><b>المستوى المتقدم</b><small>15 سؤال • for والمصفوفات والدوال</small><strong>ابدأ المستوى ←</strong></button>
+</div>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="quizhead"><div><small id="levelTitle"></small><h2 id="studentLabel"></h2></div><button id="back" class="soft">رجوع للمستويات</button></div>
+<div class="meta"><span id="counter"></span><span id="pct"></span></div><div class="track"><div id="bar"></div></div>
+<article><span id="qnum" class="qnum"></span><h3 id="question"></h3><pre id="code" class="code hidden"></pre><div id="expected" class="expected hidden"><small>الناتج المطلوب (Console)</small><pre></pre></div><div id="options" class="options"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="quiznav"><button id="prev" class="soft">→ السابق</button><button id="next" class="primary">التالي ←</button></div></article>
+<div id="qmap" class="qmap" aria-label="التنقل بين الأسئلة"></div>
+<div class="finishbar"><button id="finish" class="soft">إنهاء الاختبار وعرض النتيجة</button></div>
+</section>
+<section id="result" class="panel center hidden"><div id="resultIcon" class="hero">🏆</div><small>انتهى المستوى</small><h2 id="resultTitle"></h2><p id="resultText"></p><div class="score"><b id="score">0%</b><small>نسبة الإجابات الصحيحة</small></div><div class="stats four"><div><b id="correct">0</b><small>صحيحة</small></div><div><b id="wrong">0</b><small>خاطئة</small></div><div><b id="skipped">0</b><small>بدون إجابة</small></div><div><b id="total">0</b><small>إجمالي الأسئلة</small></div></div><div id="verdict" class="verdict"></div><div class="actions"><button id="retry" class="primary">إعادة المستوى</button><button id="another" class="soft">اختيار مستوى آخر</button></div></section>
+<footer>اختبار تدريبي للمراجعة • بالتوفيق 💙</footer>
+</main><script src="config.js"></script><script src="tracker.js"></script><script src="questions-lessons.js"></script><script src="questions-mixed.js"></script><script src="questions.js"></script><script src="script.js"></script></body></html>

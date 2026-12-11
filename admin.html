@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الأدمن | اختبار كيريو</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<header><div class="logo">JS</div><div><small>QUREO • ADMIN</small><h1>لوحة متابعة الطلاب</h1></div><span class="tag">أدمن</span></header>
+
+<section id="login" class="panel center">
+  <div class="hero">🔐</div><h2>دخول الأدمن</h2>
+  <form id="loginForm">
+    <label for="adminName">اسم الدخول</label>
+    <input id="adminName" type="password" autocomplete="current-password" required>
+    <button class="primary">دخول ←</button>
+  </form>
+  <p id="loginError" class="error" role="alert"></p>
+</section>
+
+<section id="dashboard" class="panel hidden">
+  <div class="welcome"><div><small>آخر تحديث: <span id="updated"></span></small><h2>إحصائيات الموقع</h2></div>
+    <div class="actions"><button id="refresh" class="soft">تحديث</button><button id="logout" class="soft">خروج</button></div></div>
+  <p id="localNote" class="notice hidden">وضع التجربة: البيانات دي من الجهاز ده بس. عشان تشوف كل الطلاب لازم تحط رابط Apps Script في config.js.</p>
+  <div class="stats">
+    <div><b id="entered">0</b><small>دخلوا الموقع</small></div>
+    <div><b id="solved">0</b><small>حلّوا أسئلة</small></div>
+    <div><b id="watched">0</b><small>اتفرجوا بس</small></div>
+  </div>
+  <div class="filters">
+    <input id="search" placeholder="ابحث باسم الطالب">
+    <select id="filter">
+      <option value="all">كل الطلاب</option>
+      <option value="solved">اللي حلّوا</option>
+      <option value="watched">اللي اتفرجوا بس</option>
+    </select>
+  </div>
+  <div class="table-box">
+    <table>
+      <thead><tr><th rowspan="2">الطالب</th><th rowspan="2">الحالة</th><th colspan="3" class="group">اختبارات على الدروس</th><th colspan="3" class="group">اختبارات مجمعة</th><th rowspan="2">آخر دخول</th></tr><tr><th>السهل</th><th>المتوسط</th><th>المتقدم</th><th>السهل</th><th>المتوسط</th><th>المتقدم</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="hidden center">مفيش طلاب لحد دلوقتي.</p>
+  <div class="danger-zone"><button id="clear" class="soft danger">🗑 مسح كل البيانات</button></div>
+</section>
+<footer>العدد محسوب بالجهاز والاسم: نفس الطالب من جهازين بيتحسب مرتين</footer>
+</main>
+<script src="config.js"></script><script src="tracker.js"></script><script src="admin.js"></script>
+</body>
+</html>
